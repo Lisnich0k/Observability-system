@@ -72,41 +72,41 @@
 ```mermaid
 flowchart LR
     %% Акторы
-    DevOps(("DevOps-инженер\nSH-01"))
-    PO(("Product Owner\nSH-03"))
-    Support(("Служба поддержки\nSH-02"))
-    Forpost(("Внешний API\nSH-04"))
-    Analyst(("Системный аналитик\nSH-05"))
+    DevOps(("🧑‍💻 DevOps-инженер\nSH-01"))
+    PO(("🧑‍💼 Product Owner\nSH-03"))
+    Support(("🧑‍🔧 Служба поддержки\nSH-02"))
+    Forpost(("🤖 Внешний API\nSH-04"))
+    Analyst(("🧑‍💻 Системный аналитик\nSH-05"))
 
     %% Система
     subgraph MonitoringSystem ["Система мониторинга"]
         direction TB
-        UC01("UC-01 [FR-01]\nСбор ошибок Frontend")
-        UC02("UC-02 [FR-02]\nСбор метрик Nginx")
-        UC03("UC-03 [FR-03]\nСбор метрик MediaMTX")
-        UC04("UC-04 [FR-04]\nСбор метрик Proxy-back")
-        UC05("UC-05 [FR-05]\nНастройка алертов")
-        UC06("UC-06 [FR-06]\nПросмотр дашбордов")
-        UC07("UC-07 [FR-07]\nВалидация HLS-потоков")
-        UC08("UC-08 [FR-08]\nФормирование SLA-отчетов")
+        UC01(["UC-01 [FR-01]\nСбор ошибок Frontend"])
+        UC02(["UC-02 [FR-02]\nСбор метрик Nginx"])
+        UC03(["UC-03 [FR-03]\nСбор метрик MediaMTX"])
+        UC04(["UC-04 [FR-04]\nСбор метрик Proxy-back"])
+        UC05(["UC-05 [FR-05]\nНастройка алертов"])
+        UC06(["UC-06 [FR-06]\nПросмотр дашбордов"])
+        UC07(["UC-07 [FR-07]\nВалидация HLS-потоков"])
+        UC08(["UC-08 [FR-08]\nФормирование SLA-отчетов"])
     end
 
-    %% Связи
-    Forpost --> UC03
-    Forpost --> UC07
+    %% Связи (простые линии)
+    Forpost --- UC03
+    Forpost --- UC07
     
-    DevOps --> UC05
-    DevOps --> UC02
-    DevOps --> UC04
+    DevOps --- UC05
+    DevOps --- UC02
+    DevOps --- UC04
     
-    Support --> UC06
-    PO --> UC06
-    PO --> UC08
-    Analyst --> UC06
-    Analyst --> UC08
-    Analyst --> UC07
+    Support --- UC06
+    PO --- UC06
+    PO --- UC08
+    Analyst --- UC06
+    Analyst --- UC08
+    Analyst --- UC07
 
-    %% Include/Extend
+    %% Include (пунктирная линия со стрелкой)
     UC05 -.->|include| UC01
 ```
     
